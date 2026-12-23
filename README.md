@@ -47,3 +47,19 @@ This public showcase documents the product and engineering progress. The applica
 - Improve documentation and maintain reproducible portable builds.
 
 **Developer:** Khang Nguyen · Windows desktop / Rust / software testing
+
+
+## Third-party dependencies and acknowledgments
+
+RustAllApp integrates established external components; the native application, integration logic, resource management and testing are the project's own engineering work. These runtime components are separate files, not all statically compiled into the Rust executable.
+
+| Component | Role | Upstream |
+|---|---|---|
+| libmpv (local build v0.42.0-38-gbcde6b93c) | Media playback library | [mpv](https://github.com/mpv-player/mpv) / [license information](https://github.com/mpv-player/mpv/blob/master/Copyright) |
+| yt-dlp (2026.11.23) | Media metadata and stream helper | [yt-dlp](https://github.com/yt-dlp/yt-dlp) / [third-party licenses](https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt) |
+| QuickJS-NG | JavaScript runtime helper | [QuickJS-NG](https://github.com/quickjs-ng/quickjs) |
+| Microsoft WebView2 (loader 1.0.3650.58) | Embedded web UI | [WebView2 distribution guide](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) |
+| Vulkan Loader (1.4.341.0) | Graphics compatibility | [Khronos Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) |
+| Velopack (1.2.161) | Windows portable packaging and updates | [Velopack](https://github.com/velopack/velopack) |
+
+The upstream projects retain their own licenses. The exact build configuration and corresponding notices for bundled dependencies must be verified before publishing a binary distribution; upstream links alone do not substitute for license compliance.
