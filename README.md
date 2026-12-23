@@ -1,2 +1,49 @@
-# RustAllApp-Showcase
-RustAllApp — lightweight Windows desktop media and Discord workspace built in Rust. Product overview, engineering notes and release history.
+# RustAllApp
+
+**A lightweight, local-first Windows desktop media workspace, built in Rust.**
+
+RustAllApp is my independent software engineering project: a native desktop application designed to keep media playback and communication responsive while reducing unnecessary memory and GPU overhead on modest PCs.
+
+## Product highlights
+
+- **RustTube:** native YouTube browsing, search, playback queue and local playlists, with audio-only and video modes.
+- **Discord workspace:** integrated WebView2-based view with resource-aware modes.
+- **Local-first data:** SQLite-backed state, on-demand recommendations, and preserved playback settings.
+- **Windows compatibility:** Win32 and Direct2D UI, libmpv playback with Media Foundation fallback, portable x64 packaging.
+- **Quality and reliability:** regression tests, diagnostics, structured error handling, and separation of application, media and provider modules.
+
+## Architecture at a glance
+
+| Layer | Responsibility |
+|---|---|
+| App / Win32 | Native UI, navigation and integration |
+| Core | Configuration, cache, queue and local storage |
+| Media player | Playback engines and hardware-aware operation |
+| Providers | YouTube and Discord integration |
+| Distribution | Versioned Windows portable packages |
+
+## Development milestones
+
+| Version | Engineering focus |
+|---|---|
+| v0.3.1 | Resource-use improvements and playback-mode testing |
+| v0.4.1 | On-demand recommendations, interactive controls and reliability improvements |
+| v0.4.2 | Recommendation error classification and preserving the previous list if a refresh fails |
+
+### Latest verification (23 December 2026)
+
+- 236 automated tests passed on the recommendation fix before the version bump.
+- v0.4.2 release build and portable packaging succeeded; the packaged executable matched the release binary's SHA-256.
+- Public YouTube search was smoke-tested successfully. Personalized recommendations still require a signed-in end-to-end check.
+
+## Availability
+
+This public showcase documents the product and engineering progress. The application source code is maintained separately and is not published here. The Windows x64 portable release is being prepared for public distribution, including review of bundled third-party dependencies and licensing. No private user data is included here.
+
+## Roadmap
+
+- Validate personal recommendations in a signed-in test profile.
+- Extend regression coverage and measure resource usage across different GPUs.
+- Improve documentation and maintain reproducible portable builds.
+
+**Developer:** Khang Nguyen · Windows desktop / Rust / software testing
